@@ -1,0 +1,82 @@
+﻿ID,DESCRIPCION,VALOR
+A-01,"Líneas del archivo (cabecera, datos, línea vacía y pie)",6375
+A-02,Cabecera,FECHA_CORTE|UUID|FECHA_MUESTRA|Edad|Sexo|Institucion|UBIGEO_PACIENTE|DEPARTAMENTO_PACIENTE|PROVINCIA_PACIENTE|DISTRITO_PACIENTE|DEPARTAMENTO_MUESTRA|PROVINCIA_MUESTRA|DISTRITO_MUESTRA|TIPO_MUESTRA|RESULTADO
+G-01,Filas leídas del CSV (sin línea vacía),6372
+G-02,Filas malformadas (mensaje de consola),1
+G-02b,Texto de la fila malformada,(6371 row(s) affected)
+G-03,Registros válidos tras separar la fila malformada,6371
+G-04,Filas completas duplicadas,0
+N-FECHA_CORTE,Nulos o vacíos en FECHA_CORTE,0
+V-FECHA_CORTE,Valores distintos en FECHA_CORTE,1
+N-UUID,Nulos o vacíos en UUID,109
+V-UUID,Valores distintos en UUID,6231
+N-FECHA_MUESTRA,Nulos o vacíos en FECHA_MUESTRA,0
+V-FECHA_MUESTRA,Valores distintos en FECHA_MUESTRA,290
+N-EDAD,Nulos o vacíos en EDAD,0
+V-EDAD,Valores distintos en EDAD,96
+N-SEXO,Nulos o vacíos en SEXO,0
+V-SEXO,Valores distintos en SEXO,2
+N-INSTITUCION,Nulos o vacíos en INSTITUCION,0
+V-INSTITUCION,Valores distintos en INSTITUCION,12
+N-UBIGEO_PACIENTE,Nulos o vacíos en UBIGEO_PACIENTE,0
+V-UBIGEO_PACIENTE,Valores distintos en UBIGEO_PACIENTE,623
+N-DEPARTAMENTO_PACIENTE,Nulos o vacíos en DEPARTAMENTO_PACIENTE,162
+V-DEPARTAMENTO_PACIENTE,Valores distintos en DEPARTAMENTO_PACIENTE,25
+N-PROVINCIA_PACIENTE,Nulos o vacíos en PROVINCIA_PACIENTE,0
+V-PROVINCIA_PACIENTE,Valores distintos en PROVINCIA_PACIENTE,162
+N-DISTRITO_PACIENTE,Nulos o vacíos en DISTRITO_PACIENTE,0
+V-DISTRITO_PACIENTE,Valores distintos en DISTRITO_PACIENTE,593
+N-DEPARTAMENTO_MUESTRA,Nulos o vacíos en DEPARTAMENTO_MUESTRA,0
+V-DEPARTAMENTO_MUESTRA,Valores distintos en DEPARTAMENTO_MUESTRA,25
+N-PROVINCIA_MUESTRA,Nulos o vacíos en PROVINCIA_MUESTRA,0
+V-PROVINCIA_MUESTRA,Valores distintos en PROVINCIA_MUESTRA,124
+N-DISTRITO_MUESTRA,Nulos o vacíos en DISTRITO_MUESTRA,0
+V-DISTRITO_MUESTRA,Valores distintos en DISTRITO_MUESTRA,342
+N-TIPO_MUESTRA,Nulos o vacíos en TIPO_MUESTRA,0
+V-TIPO_MUESTRA,Valores distintos en TIPO_MUESTRA,3
+N-RESULTADO,Nulos o vacíos en RESULTADO,0
+V-RESULTADO,Valores distintos en RESULTADO,81
+Q-02,Valores de UUID repetidos (distintos),31
+Q-03,Filas con UUID repetido,62
+Q-04,UBIGEO_PACIENTE con longitud distinta de 6 en el CSV,0
+Q-06,FECHA_MUESTRA no convertible con AAAAMMDD,0
+Q-07,FECHA_MUESTRA con día <= 12,3272
+Q-08,FECHA_MUESTRA mal interpretada con dayfirst=True (ETL original),3122
+Q-09,Muestras posteriores al corte con dayfirst=True,736
+Q-10,Muestras posteriores al corte con AAAAMMDD,0
+Q-11,Rango de FECHA_MUESTRA,2020-02-10 a 2021-09-18
+Q-12,EDAD no numérica o fuera de 0-120,0
+Q-12b,EDAD mínima y máxima,0 y 96
+Q-13,Etiquetas distintas en RESULTADO,81
+Q-14,RESULTADO con prefijo 'Linaje',6321
+Q-14,RESULTADO con prefijo 'Sublinaje',27
+Q-14,RESULTADO con prefijo 'LINAJE',23
+Q-15,Sexo (FEMENINO / MASCULINO),FEMENINO: 3233 / MASCULINO: 3138
+I-00,Filas de la hoja INEI (con títulos y notas),2145
+I-01,Filas INEI nivel DISTRITO,1892
+I-01,Filas INEI nivel PROVINCIA,196
+I-01,Filas INEI nivel DEPARTAMENTO,25
+I-01,Filas INEI nivel PAIS,1
+I-02,Población 2021 suma de distritos,33035304
+I-03,Población 2021 nivel país,33035304
+I-04,Suma de 2021 sumando todos los niveles (doble conteo),132141216
+I-05,Nombres con espacio final,117
+I-06,Nombres con nota al pie numérica,41
+I-07,Años de proyección,2018-2026
+U-01,"Prefijo UBIGEO coincide con dpto. declarado, codificación INEI",1625
+U-02,"Prefijo UBIGEO coincide con dpto. declarado, codificación RENIEC",6208
+U-03,Registros con paciente en La Libertad,305
+U-03b,Registros con UBIGEO 12xxxx (La Libertad según RENIEC),305
+U-04,UBIGEO existe tal cual en INEI (nivel distrito),4585
+U-05,Terna dpto-prov-distrito del CSV existe en INEI por nombre,4597
+U-06,Registros de La Libertad cuya terna existe en INEI por nombre,305
+U-07,Registros de La Libertad cuyo UBIGEO existe tal cual en INEI,241
+U-08,Registros sin departamento del paciente declarado,162
+U-09,Resueltos por nombre exacto (dpto. por prefijo RENIEC + provincia + distrito),6302
+U-10,No resueltos por nombre exacto (requieren regla aproximada o revisión),69
+U-11,La Libertad resueltos por nombre exacto,305
+I-08,"Pares distrito-año con población (FACT_POBLACION, solo distritos)",16969
+I-09,"Población proyectada 2021 de La Libertad (INEI, 130000)",2048492
+I-10,Registros genómicos de La Libertad por 100 000 hab. (305 / población 2021),14.9
+U-12,UBIGEO de nivel departamento (terminado en 0000) en el CSV,6
+U-13,Registros de provincia 'LIMA' (el INEI la nombra 'LIMA METROPOLITANA'),1543

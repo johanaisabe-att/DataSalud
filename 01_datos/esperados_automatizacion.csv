@@ -1,0 +1,14 @@
+﻿PRUEBA,DESCRIPCION,ESPERADO
+T0,Filas en Genoma2021_Raw (LASTROW = 6372),6371
+T0b,Filas del CSV leídas con el pie de exportación,6372
+T1,"fn_EdadValida(25, -5, NULL, 121)","1, 0, 0, 0"
+T2,ADVERTENCIA_UUID_NULO,109
+T2,FECHA_MUESTRA_INVALIDA,0
+T2,EDAD_INVALIDA,0
+T2,UBIGEO_INVALIDO,0
+T2b,FILA_MALFORMADA con el pie insertado,1
+T3,RegistrosInsertados / TotalValidados,6371
+T3,RegistrosRechazados,0
+T4,Segunda ingesta,error 50001; total sigue igual
+T5,Auditoría UPDATE,"1 fila de log, FilasAfectadas = 1"
+T6/T7,Edad -5 y muestra posterior al corte,error 50002; total sigue igual
