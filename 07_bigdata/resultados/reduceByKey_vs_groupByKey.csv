@@ -1,0 +1,3 @@
+operacion,media_s,min_s,registros
+reduceByKey,38.18,38.098,63710
+groupByKey,37.915,37.734,63710

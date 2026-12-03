@@ -1,0 +1,4 @@
+escenario,media_s,registros
+sin cache (lee y transforma el CSV),7.452,637100
+materializar persist(),10.063,637100
+con cache (memoria),0.645,637100

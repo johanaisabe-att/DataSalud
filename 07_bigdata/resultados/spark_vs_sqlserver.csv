@@ -1,0 +1,8 @@
+escala,motor,media_s,min_s,servidor_media_s,configuracion
+x1 (6 371),SQL Server (heap rowstore),0.0084,0.0056,0.0072,"Spark 4.3.0 local[12], driver 1.5 GB, shuffle.partitions=12 | SQL Server 2025 Developer, mismo equipo"
+x1 (6 371),Spark (lee CSV + transforma),1.0338,0.8385,,"Spark 4.3.0 local[12], driver 1.5 GB, shuffle.partitions=12 | SQL Server 2025 Developer, mismo equipo"
+x1 (6 371),Spark (DataFrame en cache),0.1993,0.1755,,"Spark 4.3.0 local[12], driver 1.5 GB, shuffle.partitions=12 | SQL Server 2025 Developer, mismo equipo"
+x100 (637 100),SQL Server (heap rowstore),0.0826,0.0797,0.0816,"Spark 4.3.0 local[12], driver 1.5 GB, shuffle.partitions=12 | SQL Server 2025 Developer, mismo equipo"
+x100 (637 100),SQL Server (columnstore),0.0272,0.0265,0.026,"Spark 4.3.0 local[12], driver 1.5 GB, shuffle.partitions=12 | SQL Server 2025 Developer, mismo equipo"
+x100 (637 100),Spark (lee CSV + transforma),1.2668,0.989,,"Spark 4.3.0 local[12], driver 1.5 GB, shuffle.partitions=12 | SQL Server 2025 Developer, mismo equipo"
+x100 (637 100),Spark (DataFrame en cache),0.4525,0.4207,,"Spark 4.3.0 local[12], driver 1.5 GB, shuffle.partitions=12 | SQL Server 2025 Developer, mismo equipo"

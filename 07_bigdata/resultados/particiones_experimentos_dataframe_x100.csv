@@ -1,0 +1,7 @@
+configuracion,particiones,registros,coste_preparar_s,agregacion_media_s,agregacion_min_s,reg_min_particion,reg_max_particion,desbalance_max_sobre_media
+A original,12,637100,2.567,0.988,0.55,28841,55304,1.04
+B menos (coalesce 2),2,637100,1.836,0.322,0.284,305324,331776,1.04
+C nucleos (12),12,637100,2.216,0.558,0.448,53090,53094,1.0
+D 2x nucleos (24),24,637100,2.326,0.923,0.811,26544,26548,1.0
+E muchas (96),96,637100,5.194,3.286,2.878,6635,6639,1.0
+F coalesce 96->12,12,637100,5.381,0.565,0.472,53090,53094,1.0
