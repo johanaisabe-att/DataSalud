@@ -1,0 +1,106 @@
+﻿Evidencia de ejecucion - Automatizacion SQL Server (DataSalud Peru)
+Fecha: 02/12/2026 | Instancia: SQL Server 2025 (17.0.1000.7) Standard Developer
+Base: DataSaludPeru_EVIDENCIAS (copia temporal restaurada de 03_seguridad\backup\DataSaludPeru_FULL_20261202_1221.bak)
+Scripts: 02_automatizacion\06_carga_raw_idempotente.sql (L0-L6) y 05_pruebas_automatizacion.sql (T0-T9), sin cambios salvo el USE.
+El usuario de Windows se enmascaro como <usuario Windows>.
+==========================================================================================
+Changed database context to 'DataSaludPeru_EVIDENCIAS'.
+=== Copia temporal DataSaludPeru_EVIDENCIAS restaurada del backup DataSaludPeru_FULL_20261202_1221.bak ===
+Changed database context to 'DataSaludPeru_EVIDENCIAS'.
+Changed database context to 'DataSaludPeru_EVIDENCIAS'.
+=== CARGA IDEMPOTENTE DE Genoma2021_Raw (modulo 06): pruebas L0 a L6 ===
+Resultado FilasEnRaw HashSHA256
+--------- ---------- ----------
+CARGADO 6371 BC0ABC7E65A2CCA9810CF09E25608050B921E169C72531ECFAB4E07950B336F8
+Resultado FilasEnRaw HashSHA256
+--------- ---------- ----------
+OMITIDO_SIN_CAMBIOS 6371 BC0ABC7E65A2CCA9810CF09E25608050B921E169C72531ECFAB4E07950B336F8
+Resultado FilasEnRaw HashSHA256
+--------- ---------- ----------
+OMITIDO_SIN_CAMBIOS 6371 BC0ABC7E65A2CCA9810CF09E25608050B921E169C72531ECFAB4E07950B336F8
+Resultado FilasEnRaw HashSHA256
+--------- ---------- ----------
+CARGADO 6371 BC0ABC7E65A2CCA9810CF09E25608050B921E169C72531ECFAB4E07950B336F8
+Resultado FilasEnRaw HashSHA256
+--------- ---------- ----------
+CARGADO 6371 BC0ABC7E65A2CCA9810CF09E25608050B921E169C72531ECFAB4E07950B336F8
+L5 error capturado: Cannot bulk load. The file "C:\no_existe\archivo.csv" does not exist or you don't have file access rights.
+L6 error capturado: Conciliacion fallida: el archivo tiene 6371 filas de datos y se cargaron 6370.
+Orden Prueba FilasRaw Esperado Resultado
+----- ------ -------- -------- ---------
+1 L0 Raw duplicada a mano (x2) 12742 12742 PASA
+2 L1 carga con reemplazo 6371 6371 PASA
+3 L2 dos recargas sin cambios (OMITIDO) 6371 6371 PASA
+4 L3 recarga forzada 6371 6371 PASA
+5 L4 duplicado manual detectado y corregido 6371 6371 PASA
+6 L5 archivo inexistente: Raw intacta 6371 6371 PASA
+7 L6 fallo tras TRUNCATE: ROLLBACK restaura Raw 6371 6371 PASA
+IdCarga Resultado FilasEsperadas FilasCargadas Hash12 Mensaje
+------- --------- -------------- ------------- ------ -------
+1 CARGADO 6371 6371 BC0ABC7E65A2 Carga con reemplazo completo.
+2 OMITIDO_SIN_CAMBIOS 6371 6371 BC0ABC7E65A2 El archivo ya estaba cargado; Raw no se modifico.
+3 CARGADO 6371 6371 BC0ABC7E65A2 Carga con reemplazo completo.
+4 OMITIDO_SIN_CAMBIOS 6371 6371 BC0ABC7E65A2 El archivo ya estaba cargado; Raw no se modifico.
+5 OMITIDO_SIN_CAMBIOS 6371 6371 BC0ABC7E65A2 El archivo ya estaba cargado; Raw no se modifico.
+6 CARGADO 6371 6371 BC0ABC7E65A2 Recarga forzada (reemplazo completo).
+7 CARGADO 6371 6371 BC0ABC7E65A2 Carga con reemplazo completo.
+8 ERROR NULL NULL NULL Cannot bulk load. The file "C:\no_existe\archivo.csv" does not exist o
+9 ERROR 6371 NULL 61E878F07881 Conciliacion fallida: el archivo tiene 6371 filas de datos y se cargar
+=== Preparacion de las pruebas T0-T9: destino vaciado en la copia temporal (T3 exige destino vacio) ===
+Changed database context to 'DataSaludPeru_EVIDENCIAS'.
+FilasRaw
+--------
+6371
+edad_25 edad_menos5 edad_null edad_121
+------- ----------- --------- --------
+1 0 0 0
+Problema Filas
+-------- -----
+ADVERTENCIA_UUID_NULO 109
+Problema Filas
+-------- -----
+FILA_MALFORMADA 1
+ADVERTENCIA_UUID_NULO 109
+RegistrosInsertados RegistrosRechazados TotalValidados
+------------------- ------------------- --------------
+6371 0 6371
+Numero Mensaje
+------ -------
+50001 La ingesta ya fue realizada: Genoma2021_Validado contiene filas.
+TotalValidados
+--------------
+6371
+IdLog Operacion FechaHora UsuarioSQL FilasAfectadas
+----- --------- --------- ---------- --------------
+1005 UPDATE 2026-12-02 12:38:13 <usuario Windows> 1
+1004 INSERT 2026-12-02 12:38:13 <usuario Windows> 6371
+1003 DELETE 2026-12-02 12:38:12 <usuario Windows> 6371
+Numero Mensaje
+------ -------
+50002 Error: el registro contiene datos invalidos.
+Numero Mensaje
+------ -------
+50002 Error: el registro contiene datos invalidos.
+TotalRegistros
+--------------
+6371
+RegistrosInsertados RegistrosRechazados TotalValidados
+------------------- ------------------- --------------
+6371 -1 6371
+Prueba Validado Rechazado TransaccionesAbiertas
+------ -------- --------- ---------------------
+T9 dentro de la prueba 6371 0 1
+Prueba Validado RestriccionTemporal
+------ -------- -------------------
+T9 despues del ROLLBACK 6371 0
+Changed database context to 'DataSaludPeru_EVIDENCIAS'.
+=== Tabla de log de auditoria (registros de prueba) ===
+IdLog Operacion FechaHora UsuarioSQL FilasAfectadas
+----- --------- --------- ---------- --------------
+1005 UPDATE 2026-12-02 12:38:13 <usuario Windows> 1
+1004 INSERT 2026-12-02 12:38:13 <usuario Windows> 6371
+1003 DELETE 2026-12-02 12:38:12 <usuario Windows> 6371
+3 UPDATE 2026-11-18 11:41:36 <usuario Windows> 1
+2 UPDATE 2026-11-18 11:40:42 <usuario Windows> 1
+1 UPDATE 2026-11-18 11:17:20 <usuario Windows> 1
+
