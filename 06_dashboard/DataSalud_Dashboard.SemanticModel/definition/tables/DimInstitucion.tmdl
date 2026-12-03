@@ -1,0 +1,32 @@
+table DimInstitucion
+	lineageTag: d5769827-3faf-4629-8995-98e88b4fe778
+
+	column SK_INSTITUCION
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 4a40225c-a977-4b77-9d6a-21ec0e6159b6
+		summarizeBy: none
+		sourceColumn: SK_INSTITUCION
+
+		annotation SummarizationSetBy = Automatic
+
+	column INSTITUCION
+		dataType: string
+		lineageTag: f19f1b35-ee6e-4a84-8dca-d7835228a523
+		summarizeBy: none
+		sourceColumn: INSTITUCION
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimInstitucion = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema="dw", Item="DimInstitucion"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"SK_INSTITUCION", "INSTITUCION"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table

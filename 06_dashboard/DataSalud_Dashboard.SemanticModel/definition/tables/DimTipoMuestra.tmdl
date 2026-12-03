@@ -1,0 +1,32 @@
+table DimTipoMuestra
+	lineageTag: 27ee40a5-d1b8-4779-bc74-bdc038085a15
+
+	column SK_TIPO_MUESTRA
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 62deb4a7-52ae-41e9-8019-40c7e0079310
+		summarizeBy: none
+		sourceColumn: SK_TIPO_MUESTRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_MUESTRA
+		dataType: string
+		lineageTag: 76e4a870-10a7-4f38-8606-962f7ba18b84
+		summarizeBy: none
+		sourceColumn: TIPO_MUESTRA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTipoMuestra = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema="dw", Item="DimTipoMuestra"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"SK_TIPO_MUESTRA", "TIPO_MUESTRA"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table

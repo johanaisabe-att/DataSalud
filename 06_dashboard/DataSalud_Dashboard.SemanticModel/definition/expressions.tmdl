@@ -1,0 +1,9 @@
+expression Servidor = "ISISCER" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0506bf76-bc55-4d94-82e5-ac732e3f49f7
+
+	annotation PBI_ResultType = Text
+
+expression BaseDatos = "DW_DataSaludPeru" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 61b1e8f4-ba5e-4388-bf86-84dbb7df2c70
+
+	annotation PBI_ResultType = Text

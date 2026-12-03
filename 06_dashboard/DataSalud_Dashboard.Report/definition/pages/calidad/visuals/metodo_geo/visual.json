@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "metodo_geo",
+  "position": {
+    "x": 20,
+    "y": 160,
+    "z": 2,
+    "width": 620,
+    "height": 300,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMuestraGenomica"
+                    }
+                  },
+                  "Property": "METODO_GEO"
+                }
+              },
+              "queryRef": "FactMuestraGenomica.METODO_GEO",
+              "nativeQueryRef": "METODO_GEO"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMuestraGenomica"
+                    }
+                  },
+                  "Property": "Muestras secuenciadas"
+                }
+              },
+              "queryRef": "FactMuestraGenomica.Muestras secuenciadas",
+              "nativeQueryRef": "Muestras secuenciadas"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Método de resolución geográfica (trazabilidad del ETL)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

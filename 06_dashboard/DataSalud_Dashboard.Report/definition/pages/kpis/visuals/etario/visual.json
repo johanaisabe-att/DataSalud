@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "etario",
+  "position": {
+    "x": 20,
+    "y": 445,
+    "z": 7,
+    "width": 490,
+    "height": 260,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimDemografia"
+                    }
+                  },
+                  "Property": "GRUPO_ETARIO"
+                }
+              },
+              "queryRef": "DimDemografia.GRUPO_ETARIO",
+              "nativeQueryRef": "GRUPO_ETARIO"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMuestraGenomica"
+                    }
+                  },
+                  "Property": "Muestras secuenciadas"
+                }
+              },
+              "queryRef": "FactMuestraGenomica.Muestras secuenciadas",
+              "nativeQueryRef": "Muestras secuenciadas"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Muestras por grupo etario'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

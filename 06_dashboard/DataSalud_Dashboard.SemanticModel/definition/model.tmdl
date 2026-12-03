@@ -1,0 +1,17 @@
+model Model
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+	annotation PBI_QueryOrder = ["Servidor", "BaseDatos", "DimTiempo", "DimGeografia", "DimLinaje", "DimDemografia", "DimInstitucion", "DimTipoMuestra", "FactMuestraGenomica", "FactPoblacion"]
+
+ref table DimTiempo
+ref table DimGeografia
+ref table DimLinaje
+ref table DimDemografia
+ref table DimInstitucion
+ref table DimTipoMuestra
+ref table FactMuestraGenomica
+ref table FactPoblacion

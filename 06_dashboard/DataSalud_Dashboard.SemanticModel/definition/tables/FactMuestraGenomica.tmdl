@@ -1,0 +1,156 @@
+table FactMuestraGenomica
+	lineageTag: c22610f6-271f-4633-953f-08f55d77de6c
+
+	/// KPI 1. Volumen de vigilancia: muestras secuenciadas (grano: una muestra).
+	measure 'Muestras secuenciadas' = SUM(FactMuestraGenomica[CANTIDAD_MUESTRAS])
+		formatString: #,0
+		lineageTag: 67dcd536-6e05-44f3-a2ef-1fd0b5649550
+
+	/// Población INEI proyectada del territorio filtrado, en los años con muestras (promedio si hay varios años).
+	measure 'Población proyectada' = VAR Anios = CALCULATETABLE(VALUES(DimTiempo[ANIO]), FactMuestraGenomica) RETURN AVERAGEX(Anios, VAR a = DimTiempo[ANIO] RETURN CALCULATE(SUM(FactPoblacion[POBLACION_PROYECTADA]), FactPoblacion[ANIO] = a))
+		formatString: #,0
+		lineageTag: 11d03c48-66ee-45fc-9130-526952bf801f
+
+	/// KPI 2. Cobertura de vigilancia genómica: muestras por cada 100 000 habitantes.
+	measure 'Tasa por 100 mil hab.' = DIVIDE([Muestras secuenciadas], [Población proyectada]) * 100000
+		formatString: #,0.00
+		lineageTag: ef068f00-2282-4583-bfe3-4554b73e5ce1
+
+	/// KPI 3. Participación de cada variante/linaje sobre las muestras del contexto filtrado.
+	measure '% del total' = DIVIDE([Muestras secuenciadas], CALCULATE([Muestras secuenciadas], ALLSELECTED(DimLinaje)))
+		formatString: 0.0%
+		lineageTag: 47493a9c-5076-47d2-9be5-b72648c95691
+
+	/// Diversidad de linajes Pango detectados.
+	measure 'Linajes distintos' = DISTINCTCOUNT(FactMuestraGenomica[SK_LINAJE])
+		formatString: #,0
+		lineageTag: 40ce469d-ba26-4527-b6fb-555fa3453392
+
+	/// Edad media de los pacientes muestreados.
+	measure 'Edad promedio' = AVERAGE(FactMuestraGenomica[EDAD])
+		formatString: #,0.0
+		lineageTag: 2fe18947-be10-424e-88d1-6e668fe4db16
+
+	/// KPI 4. Carga en el grupo de mayor riesgo (60+ años).
+	measure '% Adultos mayores' = DIVIDE(CALCULATE([Muestras secuenciadas], DimDemografia[GRUPO_ETARIO] = "60+ ADULTO MAYOR"), [Muestras secuenciadas])
+		formatString: 0.0%
+		lineageTag: af1c539a-7cdc-4541-955b-bbd984f285ce
+
+	/// Peso de La Libertad en la vigilancia nacional.
+	measure '% La Libertad del total nacional' = DIVIDE(CALCULATE([Muestras secuenciadas], DimGeografia[ES_LA_LIBERTAD] = TRUE()), CALCULATE([Muestras secuenciadas], ALL(DimGeografia)))
+		formatString: 0.00%
+		lineageTag: 994cebe2-c4bb-4455-9b19-8e912180df3c
+
+	/// Calidad: muestras cuyo UBIGEO se resolvió a nivel distrito.
+	measure '% Geografía resuelta a distrito' = DIVIDE(CALCULATE([Muestras secuenciadas], FactMuestraGenomica[METODO_GEO] IN {"NOMBRE_EXACTO", "DISTRITO_EN_DPTO", "APROXIMADO"}), [Muestras secuenciadas])
+		formatString: 0.00%
+		lineageTag: 8126b2cb-306a-4ae8-a67b-0dacc3c05951
+
+	column SK_MUESTRA
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 03e8e7dc-6dea-44f3-96ad-a3051d0390a5
+		summarizeBy: none
+		sourceColumn: SK_MUESTRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_TIEMPO_MUESTRA
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 5053762c-7082-4dd9-be3c-8e00d8475784
+		summarizeBy: none
+		sourceColumn: SK_TIEMPO_MUESTRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_GEOGRAFIA
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 14646b2b-81ff-45e4-98dd-2e13a390ff46
+		summarizeBy: none
+		sourceColumn: SK_GEOGRAFIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_INSTITUCION
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: b02d9709-d470-4b1b-9f08-0fb3023dde27
+		summarizeBy: none
+		sourceColumn: SK_INSTITUCION
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_TIPO_MUESTRA
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 649f074d-4048-426d-b5e0-7d40ac996cb6
+		summarizeBy: none
+		sourceColumn: SK_TIPO_MUESTRA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_LINAJE
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: e561393d-9e9e-4309-b39c-f39f64755a5e
+		summarizeBy: none
+		sourceColumn: SK_LINAJE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_DEMOGRAFIA
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 661e542e-fde6-44be-9c0d-938858c5b260
+		summarizeBy: none
+		sourceColumn: SK_DEMOGRAFIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column EDAD
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b0aa8eb-7806-4419-a9d8-822ce6df1f4b
+		summarizeBy: none
+		sourceColumn: EDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column METODO_GEO
+		dataType: string
+		lineageTag: 27fa2c3e-f207-4479-8310-5bb52ee6b375
+		summarizeBy: none
+		sourceColumn: METODO_GEO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CANTIDAD_MUESTRAS
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: d1b5bca5-ae0f-413c-9c82-674674b3839e
+		summarizeBy: none
+		sourceColumn: CANTIDAD_MUESTRAS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactMuestraGenomica = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema="dw", Item="FactMuestraGenomica"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"SK_MUESTRA", "SK_TIEMPO_MUESTRA", "SK_GEOGRAFIA", "SK_INSTITUCION", "SK_TIPO_MUESTRA", "SK_LINAJE", "SK_DEMOGRAFIA", "EDAD", "METODO_GEO", "CANTIDAD_MUESTRAS"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table

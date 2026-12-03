@@ -1,0 +1,27 @@
+relationship 1ff07dbe-455f-46cc-9d1d-b1180740ffc1
+	fromColumn: FactMuestraGenomica.SK_TIEMPO_MUESTRA
+	toColumn: DimTiempo.SK_TIEMPO
+
+relationship f6e24e90-f894-422e-bb35-092e04ef39f8
+	fromColumn: FactMuestraGenomica.SK_GEOGRAFIA
+	toColumn: DimGeografia.SK_GEOGRAFIA
+
+relationship 06cabcc6-df86-41d5-a267-07e09a0fc9b4
+	fromColumn: FactMuestraGenomica.SK_LINAJE
+	toColumn: DimLinaje.SK_LINAJE
+
+relationship 400a3ded-7799-4178-80a9-31ed7fea3149
+	fromColumn: FactMuestraGenomica.SK_DEMOGRAFIA
+	toColumn: DimDemografia.SK_DEMOGRAFIA
+
+relationship 35cbc8c0-6237-493f-bf6f-d1288702614c
+	fromColumn: FactMuestraGenomica.SK_INSTITUCION
+	toColumn: DimInstitucion.SK_INSTITUCION
+
+relationship db0a9db4-6ef3-44cb-b883-e9fccbb837fc
+	fromColumn: FactMuestraGenomica.SK_TIPO_MUESTRA
+	toColumn: DimTipoMuestra.SK_TIPO_MUESTRA
+
+relationship e94d9e39-712d-4cbe-a0fc-00028376bef3
+	fromColumn: FactPoblacion.SK_GEOGRAFIA
+	toColumn: DimGeografia.SK_GEOGRAFIA

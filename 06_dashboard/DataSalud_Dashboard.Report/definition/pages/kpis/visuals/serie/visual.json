@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "serie",
+  "position": {
+    "x": 520,
+    "y": 150,
+    "z": 6,
+    "width": 490,
+    "height": 280,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTiempo"
+                    }
+                  },
+                  "Property": "PERIODO"
+                }
+              },
+              "queryRef": "DimTiempo.PERIODO",
+              "nativeQueryRef": "PERIODO"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMuestraGenomica"
+                    }
+                  },
+                  "Property": "Muestras secuenciadas"
+                }
+              },
+              "queryRef": "FactMuestraGenomica.Muestras secuenciadas",
+              "nativeQueryRef": "Muestras secuenciadas"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimLinaje"
+                    }
+                  },
+                  "Property": "VARIANTE_OMS"
+                }
+              },
+              "queryRef": "DimLinaje.VARIANTE_OMS",
+              "nativeQueryRef": "VARIANTE_OMS"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Evolución mensual por variante'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

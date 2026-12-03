@@ -1,0 +1,87 @@
+table DimGeografia
+	lineageTag: d7fccc58-c062-4e30-b869-143e20f15d02
+
+	column SK_GEOGRAFIA
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: b00e43b9-8a07-487f-85c3-08ebc6013853
+		summarizeBy: none
+		sourceColumn: SK_GEOGRAFIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column UBIGEO_INEI
+		dataType: string
+		lineageTag: d1c8ca56-fccf-4011-9312-ae425ceafd70
+		summarizeBy: none
+		sourceColumn: UBIGEO_INEI
+
+		annotation SummarizationSetBy = Automatic
+
+	column NIVEL
+		dataType: string
+		lineageTag: 106cfe02-6b51-4d47-89a2-f907392658ff
+		summarizeBy: none
+		sourceColumn: NIVEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEPARTAMENTO
+		dataType: string
+		lineageTag: 89f72f74-dfd5-4745-b83b-4f445e694103
+		summarizeBy: none
+		sourceColumn: DEPARTAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROVINCIA
+		dataType: string
+		lineageTag: cc1ad67a-8b9d-4033-937c-bc931d4d950a
+		summarizeBy: none
+		sourceColumn: PROVINCIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DISTRITO
+		dataType: string
+		lineageTag: 59650c73-e204-4e71-b019-a37c75264abc
+		summarizeBy: none
+		sourceColumn: DISTRITO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ES_LA_LIBERTAD
+		dataType: boolean
+		lineageTag: f37ba6e6-8b6d-4789-ab34-85c2910444d1
+		summarizeBy: none
+		sourceColumn: ES_LA_LIBERTAD
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Geografía'
+		lineageTag: 34706129-36a5-4ca5-aa1b-85974e6a6f87
+
+		level DEPARTAMENTO
+			lineageTag: acac7716-3b49-45c7-b527-25849084645b
+			column: DEPARTAMENTO
+
+		level PROVINCIA
+			lineageTag: fac846c4-9c33-4483-8384-6f0251954979
+			column: PROVINCIA
+
+		level DISTRITO
+			lineageTag: f84e1a4e-e62e-4193-bd5b-bd95f6571729
+			column: DISTRITO
+
+	partition DimGeografia = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema="dw", Item="DimGeografia"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"SK_GEOGRAFIA", "UBIGEO_INEI", "NIVEL", "DEPARTAMENTO", "PROVINCIA", "DISTRITO", "ES_LA_LIBERTAD"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,93 @@
+table DimTiempo
+	lineageTag: 20cd5a0c-fdb8-4e29-9fa3-1d300267f858
+
+	column SK_TIEMPO
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 98f6f25d-1d39-4e78-956e-eb192f63e1e1
+		summarizeBy: none
+		sourceColumn: SK_TIEMPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FECHA
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 0dba566d-e7b4-413e-9dba-5d929f9c8a92
+		summarizeBy: none
+		sourceColumn: FECHA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANIO
+		dataType: int64
+		formatString: 0
+		lineageTag: 1214633f-d38b-4ff0-8683-f1d155ff1db3
+		summarizeBy: none
+		sourceColumn: ANIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRIMESTRE
+		dataType: int64
+		formatString: 0
+		lineageTag: e6ae8fa0-3499-4996-a551-79e0c40aef6e
+		summarizeBy: none
+		sourceColumn: TRIMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 6186cdf5-3175-48ff-b7aa-3877e1b652df
+		summarizeBy: none
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOMBRE_MES
+		dataType: string
+		lineageTag: 67a14439-2a5a-41c2-8d81-5216dc2189a8
+		summarizeBy: none
+		sourceColumn: NOMBRE_MES
+		sortByColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO
+		dataType: string
+		lineageTag: 82f1803e-5edc-48a2-ab14-831ed167b87c
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Calendario
+		lineageTag: fb7614d0-6adc-4ed7-a503-9a32819c1f96
+
+		level ANIO
+			lineageTag: 6a6b88c4-d6b4-4d07-bf47-e13ab1750c16
+			column: ANIO
+
+		level TRIMESTRE
+			lineageTag: ce08a05e-4bf3-4e37-9bd5-f0ee6f9f2c32
+			column: TRIMESTRE
+
+		level NOMBRE_MES
+			lineageTag: a0961d7d-6942-407f-b5f0-34c6e8895543
+			column: NOMBRE_MES
+
+	partition DimTiempo = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema="dw", Item="DimTiempo"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"SK_TIEMPO", "FECHA", "ANIO", "TRIMESTRE", "MES", "NOMBRE_MES", "PERIODO"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
