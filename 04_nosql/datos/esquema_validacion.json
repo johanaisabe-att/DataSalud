@@ -1,0 +1,169 @@
+{
+  "bsonType": "object",
+  "required": [
+    "_id",
+    "fecha_corte",
+    "linaje",
+    "muestra",
+    "paciente",
+    "ubicacion",
+    "calidad",
+    "origen"
+  ],
+  "properties": {
+    "_id": {
+      "bsonType": "number",
+      "minimum": 1
+    },
+    "uuid": {
+      "bsonType": [
+        "string",
+        "null"
+      ]
+    },
+    "fecha_corte": {
+      "bsonType": "date"
+    },
+    "linaje": {
+      "bsonType": "object",
+      "required": [
+        "resultado_original",
+        "pango",
+        "familia",
+        "variante_oms"
+      ],
+      "properties": {
+        "resultado_original": {
+          "bsonType": "string"
+        },
+        "pango": {
+          "bsonType": "string",
+          "minLength": 1
+        },
+        "familia": {
+          "bsonType": "string",
+          "minLength": 1
+        },
+        "variante_oms": {
+          "bsonType": "string",
+          "pattern": "^[A-Z ]+$"
+        }
+      }
+    },
+    "muestra": {
+      "bsonType": "object",
+      "required": [
+        "fecha",
+        "periodo",
+        "tipo",
+        "institucion"
+      ],
+      "properties": {
+        "fecha": {
+          "bsonType": "date"
+        },
+        "periodo": {
+          "bsonType": "string",
+          "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])$"
+        },
+        "tipo": {
+          "bsonType": "string"
+        },
+        "institucion": {
+          "bsonType": "string"
+        }
+      }
+    },
+    "paciente": {
+      "bsonType": "object",
+      "required": [
+        "edad",
+        "grupo_etario",
+        "sexo"
+      ],
+      "properties": {
+        "edad": {
+          "bsonType": "number",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "grupo_etario": {
+          "bsonType": "string"
+        },
+        "sexo": {
+          "enum": [
+            "FEMENINO",
+            "MASCULINO",
+            "NO ESPECIFICADO"
+          ]
+        }
+      }
+    },
+    "ubicacion": {
+      "bsonType": "object",
+      "required": [
+        "ubigeo_origen",
+        "departamento",
+        "provincia",
+        "distrito"
+      ],
+      "properties": {
+        "ubigeo_origen": {
+          "bsonType": "string",
+          "pattern": "^[0-9]{6}$"
+        },
+        "departamento": {
+          "bsonType": "string"
+        },
+        "provincia": {
+          "bsonType": "string"
+        },
+        "distrito": {
+          "bsonType": "string"
+        },
+        "ubigeo_inei": {
+          "bsonType": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{6}$"
+        }
+      }
+    },
+    "calidad": {
+      "bsonType": "object",
+      "required": [
+        "metodo_geo",
+        "requiere_revision_geo"
+      ],
+      "properties": {
+        "metodo_geo": {
+          "enum": [
+            "CODIGO_Y_NOMBRES",
+            "NOMBRE_EXACTO",
+            "SIN_RESOLVER"
+          ]
+        },
+        "requiere_revision_geo": {
+          "bsonType": "bool"
+        }
+      }
+    },
+    "origen": {
+      "bsonType": "object",
+      "required": [
+        "archivo",
+        "linea"
+      ],
+      "properties": {
+        "archivo": {
+          "bsonType": "string"
+        },
+        "linea": {
+          "bsonType": "number",
+          "minimum": 2
+        }
+      }
+    }
+  }
+}

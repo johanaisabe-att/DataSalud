@@ -1,0 +1,143 @@
+[
+  {
+    "_id": {
+      "$numberInt": "1"
+    },
+    "uuid": null,
+    "fecha_corte": {
+      "$date": "2021-09-25T00:00:00Z"
+    },
+    "linaje": {
+      "resultado_original": "Linaje B.1.1",
+      "pango": "B.1.1",
+      "familia": "B",
+      "variante_oms": "OTRO"
+    },
+    "muestra": {
+      "fecha": {
+        "$date": "2021-02-09T00:00:00Z"
+      },
+      "periodo": "2021-02",
+      "tipo": "HISOPADO NASAL Y FARINGEO",
+      "institucion": "GOBIERNO REGIONAL"
+    },
+    "paciente": {
+      "edad": {
+        "$numberInt": "93"
+      },
+      "grupo_etario": "60+ ADULTO MAYOR",
+      "sexo": "FEMENINO"
+    },
+    "ubicacion": {
+      "ubigeo_origen": "190115",
+      "departamento": "PIURA",
+      "provincia": "PIURA",
+      "distrito": "VEINTISEIS DE OCTUBRE",
+      "ubigeo_inei": "200115"
+    },
+    "calidad": {
+      "metodo_geo": "NOMBRE_EXACTO",
+      "requiere_revision_geo": false
+    },
+    "origen": {
+      "archivo": "pmGenoma_25Septiembre2021.csv",
+      "linea": {
+        "$numberInt": "2"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$numberInt": "2"
+    },
+    "uuid": null,
+    "fecha_corte": {
+      "$date": "2021-09-25T00:00:00Z"
+    },
+    "linaje": {
+      "resultado_original": "Linaje C.37",
+      "pango": "C.37",
+      "familia": "C",
+      "variante_oms": "LAMBDA"
+    },
+    "muestra": {
+      "fecha": {
+        "$date": "2021-02-22T00:00:00Z"
+      },
+      "periodo": "2021-02",
+      "tipo": "HISOPADO NASAL Y FARINGEO",
+      "institucion": "GOBIERNO REGIONAL"
+    },
+    "paciente": {
+      "edad": {
+        "$numberInt": "31"
+      },
+      "grupo_etario": "30-59 ADULTO",
+      "sexo": "FEMENINO"
+    },
+    "ubicacion": {
+      "ubigeo_origen": "120101",
+      "departamento": "LA LIBERTAD",
+      "provincia": "TRUJILLO",
+      "distrito": "TRUJILLO",
+      "ubigeo_inei": "130101"
+    },
+    "calidad": {
+      "metodo_geo": "NOMBRE_EXACTO",
+      "requiere_revision_geo": false
+    },
+    "origen": {
+      "archivo": "pmGenoma_25Septiembre2021.csv",
+      "linea": {
+        "$numberInt": "3"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$numberInt": "3"
+    },
+    "uuid": null,
+    "fecha_corte": {
+      "$date": "2021-09-25T00:00:00Z"
+    },
+    "linaje": {
+      "resultado_original": "Linaje C.37",
+      "pango": "C.37",
+      "familia": "C",
+      "variante_oms": "LAMBDA"
+    },
+    "muestra": {
+      "fecha": {
+        "$date": "2021-03-01T00:00:00Z"
+      },
+      "periodo": "2021-03",
+      "tipo": "HISOPADO NASAL Y FARINGEO",
+      "institucion": "GOBIERNO REGIONAL"
+    },
+    "paciente": {
+      "edad": {
+        "$numberInt": "27"
+      },
+      "grupo_etario": "18-29 JOVEN",
+      "sexo": "MASCULINO"
+    },
+    "ubicacion": {
+      "ubigeo_origen": "120103",
+      "departamento": "LA LIBERTAD",
+      "provincia": "TRUJILLO",
+      "distrito": "LAREDO",
+      "ubigeo_inei": "130106"
+    },
+    "calidad": {
+      "metodo_geo": "NOMBRE_EXACTO",
+      "requiere_revision_geo": false
+    },
+    "origen": {
+      "archivo": "pmGenoma_25Septiembre2021.csv",
+      "linea": {
+        "$numberInt": "4"
+      }
+    }
+  }
+]

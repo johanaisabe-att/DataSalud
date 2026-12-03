@@ -1,0 +1,836 @@
+﻿Ejecucion mongosh 2.14.3 | servidor MongoDB 9.0.8 localhost:27017 | 2026-12-02 02:32:18
+
+==================== 01_crear_coleccion_validacion.js ====================
+La colección ya existía: se actualizó el validador, sin tocar los datos.
+{
+  validator: {
+    '$jsonSchema': {
+      bsonType: 'object',
+      required: [
+        '_id',
+        'fecha_corte',
+        'linaje',
+        'muestra',
+        'paciente',
+        'ubicacion',
+        'calidad',
+        'origen'
+      ],
+      properties: {
+        _id: {
+          bsonType: 'number',
+          minimum: 1
+        },
+        uuid: {
+          bsonType: [
+            'string',
+            'null'
+          ]
+        },
+        fecha_corte: {
+          bsonType: 'date'
+        },
+        linaje: {
+          bsonType: 'object',
+          required: [
+            'resultado_original',
+            'pango',
+            'familia',
+            'variante_oms'
+          ],
+          properties: {
+            resultado_original: {
+              bsonType: 'string'
+            },
+            pango: {
+              bsonType: 'string',
+              minLength: 1
+            },
+            familia: {
+              bsonType: 'string',
+              minLength: 1
+            },
+            variante_oms: {
+              bsonType: 'string',
+              pattern: '^[A-Z ]+$'
+            }
+          }
+        },
+        muestra: {
+          bsonType: 'object',
+          required: [
+            'fecha',
+            'periodo',
+            'tipo',
+            'institucion'
+          ],
+          properties: {
+            fecha: {
+              bsonType: 'date'
+            },
+            periodo: {
+              bsonType: 'string',
+              pattern: '^20[0-9]{2}-(0[1-9]|1[0-2])$'
+            },
+            tipo: {
+              bsonType: 'string'
+            },
+            institucion: {
+              bsonType: 'string'
+            }
+          }
+        },
+        paciente: {
+          bsonType: 'object',
+          required: [
+            'edad',
+            'grupo_etario',
+            'sexo'
+          ],
+          properties: {
+            edad: {
+              bsonType: 'number',
+              minimum: 0,
+              maximum: 120
+            },
+            grupo_etario: {
+              bsonType: 'string'
+            },
+            sexo: {
+              enum: [
+                'FEMENINO',
+                'MASCULINO',
+                'NO ESPECIFICADO'
+              ]
+            }
+          }
+        },
+        ubicacion: {
+          bsonType: 'object',
+          required: [
+            'ubigeo_origen',
+            'departamento',
+            'provincia',
+            'distrito'
+          ],
+          properties: {
+            ubigeo_origen: {
+              bsonType: 'string',
+              pattern: '^[0-9]{6}$'
+            },
+            departamento: {
+              bsonType: 'string'
+            },
+            provincia: {
+              bsonType: 'string'
+            },
+            distrito: {
+              bsonType: 'string'
+            },
+            ubigeo_inei: {
+              bsonType: [
+                'string',
+                'null'
+              ],
+              pattern: '^[0-9]{6}$'
+            }
+          }
+        },
+        calidad: {
+          bsonType: 'object',
+          required: [
+            'metodo_geo',
+            'requiere_revision_geo'
+          ],
+          properties: {
+            metodo_geo: {
+              enum: [
+                'CODIGO_Y_NOMBRES',
+                'NOMBRE_EXACTO',
+                'SIN_RESOLVER'
+              ]
+            },
+            requiere_revision_geo: {
+              bsonType: 'bool'
+            }
+          }
+        },
+        origen: {
+          bsonType: 'object',
+          required: [
+            'archivo',
+            'linea'
+          ],
+          properties: {
+            archivo: {
+              bsonType: 'string'
+            },
+            linea: {
+              bsonType: 'number',
+              minimum: 2
+            }
+          }
+        }
+      }
+    }
+  },
+  validationLevel: 'strict',
+  validationAction: 'error'
+}
+exit=0
+
+==================== 02_verificar_carga.js ====================
+Documentos en la colección: 6371   (esperado: 6371)
+
+-- Un documento real (el _id 1) --
+{
+  _id: 1,
+  uuid: null,
+  fecha_corte: ISODate('2021-09-25T00:00:00.000Z'),
+  linaje: {
+    resultado_original: 'Linaje B.1.1',
+    pango: 'B.1.1',
+    familia: 'B',
+    variante_oms: 'OTRO'
+  },
+  muestra: {
+    fecha: ISODate('2021-02-09T00:00:00.000Z'),
+    periodo: '2021-02',
+    tipo: 'HISOPADO NASAL Y FARINGEO',
+    institucion: 'GOBIERNO REGIONAL'
+  },
+  paciente: {
+    edad: 93,
+    grupo_etario: '60+ ADULTO MAYOR',
+    sexo: 'FEMENINO'
+  },
+  ubicacion: {
+    ubigeo_origen: '190115',
+    departamento: 'PIURA',
+    provincia: 'PIURA',
+    distrito: 'VEINTISEIS DE OCTUBRE',
+    ubigeo_inei: '200115'
+  },
+  calidad: {
+    metodo_geo: 'NOMBRE_EXACTO',
+    requiere_revision_geo: false
+  },
+  origen: {
+    archivo: 'pmGenoma_25Septiembre2021.csv',
+    linea: 2
+  }
+}
+
+-- Conteo por método de resolución geográfica (esperado: CODIGO_Y_NOMBRES 647, NOMBRE_EXACTO 5655, SIN_RESOLVER 69) --
+{
+  _id: 'NOMBRE_EXACTO',
+  registros: 5655
+}
+{
+  _id: 'CODIGO_Y_NOMBRES',
+  registros: 647
+}
+{
+  _id: 'SIN_RESOLVER',
+  registros: 69
+}
+
+-- Tipos de dato: fechas como Date y edad como entero (ambos deben dar 6371) --
+muestra.fecha tipo date : 6371
+paciente.edad tipo int  : 6371   (si no es 6371, revise cómo se importó el archivo)
+exit=0
+
+==================== 03_indices.js ====================
+Índices de la colección (esperado: _id_ y los cuatro anteriores):
+  _id_  {"_id":1}
+  ix_linaje_fecha  {"linaje.pango":1,"muestra.fecha":-1}
+  ix_depto_variante  {"ubicacion.departamento":1,"linaje.variante_oms":1}
+  ix_periodo  {"muestra.periodo":1,"linaje.variante_oms":1}
+  ix_ubigeo_inei  {"ubicacion.ubigeo_inei":1}
+exit=0
+
+==================== 04_crud.js ====================
+Documentos demo eliminados antes de empezar: 0
+{
+  acknowledged: true,
+  insertedId: 900001
+}
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': 900002,
+    '1': 900003
+  }
+}
+Rechazado por la validación: Document failed validation (código 121)
+R1 C.37 en LIMA: 762
+{
+  _id: 900002,
+  linaje: {
+    pango: 'AY.4'
+  },
+  muestra: {
+    fecha: ISODate('2021-09-21T00:00:00.000Z')
+  },
+  ubicacion: {
+    departamento: 'AREQUIPA'
+  }
+}
+{
+  _id: 107,
+  linaje: {
+    pango: 'AY.4'
+  },
+  muestra: {
+    fecha: ISODate('2021-09-18T00:00:00.000Z')
+  },
+  ubicacion: {
+    departamento: ''
+  }
+}
+{
+  _id: 106,
+  linaje: {
+    pango: 'AY.4'
+  },
+  muestra: {
+    fecha: ISODate('2021-09-18T00:00:00.000Z')
+  },
+  ubicacion: {
+    departamento: ''
+  }
+}
+R3 mayores de 60 en LA LIBERTAD o CAJAMARCA: 80
+R4 requieren revisión geográfica: 70
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+{
+  _id: 900002,
+  paciente: {
+    edad: 53,
+    grupo_etario: '30-59 ADULTO',
+    sexo: 'MASCULINO'
+  }
+}
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+{
+  acknowledged: true,
+  deletedCount: 2
+}
+Documentos reales: 6371 | de prueba: 0
+exit=0
+
+==================== 05_agregaciones.js ====================
+--- A1 registros por variante OMS ---
+{
+  _id: 'LAMBDA',
+  registros: 3601
+}
+{
+  _id: 'GAMMA',
+  registros: 1520
+}
+{
+  _id: 'DELTA',
+  registros: 702
+}
+{
+  _id: 'OTRO',
+  registros: 348
+}
+{
+  _id: 'MU',
+  registros: 174
+}
+{
+  _id: 'ALPHA',
+  registros: 16
+}
+{
+  _id: 'IOTA',
+  registros: 8
+}
+{
+  _id: 'ZETA',
+  registros: 1
+}
+{
+  _id: 'EPSILON',
+  registros: 1
+}
+--- A2 serie mensual por variante (periodo, variante, registros) ---
+Pares periodo-variante: 60
+{
+  _id: {
+    periodo: '2021-08',
+    variante: 'GAMMA'
+  },
+  registros: 411
+} 0 [
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'GAMMA'
+    },
+    registros: 411
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'LAMBDA'
+    },
+    registros: 405
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'DELTA'
+    },
+    registros: 309
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'MU'
+    },
+    registros: 84
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'OTRO'
+    },
+    registros: 7
+  }
+]
+{
+  _id: {
+    periodo: '2021-08',
+    variante: 'LAMBDA'
+  },
+  registros: 405
+} 1 [
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'GAMMA'
+    },
+    registros: 411
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'LAMBDA'
+    },
+    registros: 405
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'DELTA'
+    },
+    registros: 309
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'MU'
+    },
+    registros: 84
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'OTRO'
+    },
+    registros: 7
+  }
+]
+{
+  _id: {
+    periodo: '2021-08',
+    variante: 'DELTA'
+  },
+  registros: 309
+} 2 [
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'GAMMA'
+    },
+    registros: 411
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'LAMBDA'
+    },
+    registros: 405
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'DELTA'
+    },
+    registros: 309
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'MU'
+    },
+    registros: 84
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'OTRO'
+    },
+    registros: 7
+  }
+]
+{
+  _id: {
+    periodo: '2021-08',
+    variante: 'MU'
+  },
+  registros: 84
+} 3 [
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'GAMMA'
+    },
+    registros: 411
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'LAMBDA'
+    },
+    registros: 405
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'DELTA'
+    },
+    registros: 309
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'MU'
+    },
+    registros: 84
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'OTRO'
+    },
+    registros: 7
+  }
+]
+{
+  _id: {
+    periodo: '2021-08',
+    variante: 'OTRO'
+  },
+  registros: 7
+} 4 [
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'GAMMA'
+    },
+    registros: 411
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'LAMBDA'
+    },
+    registros: 405
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'DELTA'
+    },
+    registros: 309
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'MU'
+    },
+    registros: 84
+  },
+  {
+    _id: {
+      periodo: '2021-08',
+      variante: 'OTRO'
+    },
+    registros: 7
+  }
+]
+--- A3 top 5 departamentos y variante dominante ---
+{
+  _id: 'LIMA',
+  total: 1661,
+  variante_dominante: 'LAMBDA',
+  n_dominante: 763
+}
+{
+  _id: 'AREQUIPA',
+  total: 532,
+  variante_dominante: 'LAMBDA',
+  n_dominante: 407
+}
+{
+  _id: 'LA LIBERTAD',
+  total: 305,
+  variante_dominante: 'LAMBDA',
+  n_dominante: 166
+}
+{
+  _id: 'JUNIN',
+  total: 297,
+  variante_dominante: 'LAMBDA',
+  n_dominante: 166
+}
+{
+  _id: 'CAJAMARCA',
+  total: 251,
+  variante_dominante: 'LAMBDA',
+  n_dominante: 163
+}
+--- A4 grupo etario x sexo ---
+{
+  _id: {
+    grupo: '00-11 NINEZ',
+    sexo: 'FEMENINO'
+  },
+  registros: 66,
+  edad_promedio: 6.984848484848484
+}
+{
+  _id: {
+    grupo: '00-11 NINEZ',
+    sexo: 'MASCULINO'
+  },
+  registros: 53,
+  edad_promedio: 6.7924528301886795
+}
+{
+  _id: {
+    grupo: '12-17 ADOLESCENTE',
+    sexo: 'FEMENINO'
+  },
+  registros: 146,
+  edad_promedio: 14.904109589041095
+}
+{
+  _id: {
+    grupo: '12-17 ADOLESCENTE',
+    sexo: 'MASCULINO'
+  },
+  registros: 158,
+  edad_promedio: 14.708860759493671
+}
+{
+  _id: {
+    grupo: '18-29 JOVEN',
+    sexo: 'FEMENINO'
+  },
+  registros: 777,
+  edad_promedio: 24.36036036036036
+}
+{
+  _id: {
+    grupo: '18-29 JOVEN',
+    sexo: 'MASCULINO'
+  },
+  registros: 725,
+  edad_promedio: 24.042758620689654
+}
+{
+  _id: {
+    grupo: '30-59 ADULTO',
+    sexo: 'FEMENINO'
+  },
+  registros: 1855,
+  edad_promedio: 42.29757412398922
+}
+{
+  _id: {
+    grupo: '30-59 ADULTO',
+    sexo: 'MASCULINO'
+  },
+  registros: 1815,
+  edad_promedio: 42.82203856749311
+}
+{
+  _id: {
+    grupo: '60+ ADULTO MAYOR',
+    sexo: 'FEMENINO'
+  },
+  registros: 389,
+  edad_promedio: 69.17223650385604
+}
+{
+  _id: {
+    grupo: '60+ ADULTO MAYOR',
+    sexo: 'MASCULINO'
+  },
+  registros: 387,
+  edad_promedio: 69.44702842377261
+}
+Edad promedio global: 39.50
+--- A5 método de resolución geográfica ---
+{
+  _id: 'NOMBRE_EXACTO',
+  registros: 5655
+}
+{
+  _id: 'CODIGO_Y_NOMBRES',
+  registros: 647
+}
+{
+  _id: 'SIN_RESOLVER',
+  registros: 69
+}
+--- A6 registros por departamento INEI (prefijo de ubigeo_inei) ---
+{
+  _id: '01',
+  registros: 103
+}
+{
+  _id: '02',
+  registros: 198
+}
+{
+  _id: '03',
+  registros: 161
+}
+{
+  _id: '04',
+  registros: 532
+}
+{
+  _id: '05',
+  registros: 190
+}
+{
+  _id: '06',
+  registros: 251
+}
+{
+  _id: '07',
+  registros: 162
+}
+{
+  _id: '08',
+  registros: 224
+}
+{
+  _id: '09',
+  registros: 62
+}
+{
+  _id: '10',
+  registros: 154
+}
+{
+  _id: '11',
+  registros: 171
+}
+{
+  _id: '12',
+  registros: 297
+}
+{
+  _id: '13',
+  registros: 305
+}
+{
+  _id: '14',
+  registros: 170
+}
+{
+  _id: '15',
+  registros: 1661
+}
+{
+  _id: '16',
+  registros: 250
+}
+{
+  _id: '17',
+  registros: 186
+}
+{
+  _id: '18',
+  registros: 166
+}
+{
+  _id: '19',
+  registros: 121
+}
+{
+  _id: '20',
+  registros: 215
+}
+{
+  _id: '21',
+  registros: 30
+}
+{
+  _id: '22',
+  registros: 177
+}
+{
+  _id: '23',
+  registros: 164
+}
+{
+  _id: '24',
+  registros: 184
+}
+{
+  _id: '25',
+  registros: 168
+}
+exit=0
+
+==================== 06_plan_y_latencia.js ====================
+--- Q1 linaje C.37 ordenado por fecha ---
+Q1 con índice                etapas=FETCH>IXSCAN | devueltos=3592 | claves=3592 | docs examinados=3592 | ms=10
+Q1 sin índice (COLLSCAN)     etapas=SORT>COLLSCAN | devueltos=3592 | claves=0 | docs examinados=6371 | ms=12
+--- Q2 LA LIBERTAD y LAMBDA ---
+Q2 con índice                etapas=FETCH>IXSCAN | devueltos=166 | claves=166 | docs examinados=166 | ms=0
+Q2 sin índice (COLLSCAN)     etapas=COLLSCAN | devueltos=166 | claves=0 | docs examinados=6371 | ms=5
+exit=0

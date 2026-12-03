@@ -1,0 +1,45 @@
+﻿ID,DESCRIPCION,VALOR_ESPERADO
+E01,Documentos en la colección tras la carga,6371
+E02,metodo_geo = CODIGO_Y_NOMBRES,647
+E02,metodo_geo = NOMBRE_EXACTO,5655
+E02,metodo_geo = SIN_RESOLVER,69
+E03,Documentos con requiere_revision_geo = true,69
+E04,Documentos con uuid nulo,109
+E05,Linajes Pango distintos,71
+E06,Departamentos distintos (como vienen en el CSV),26
+E07,Registros de la variante LAMBDA,3601
+E07,Registros de la variante GAMMA,1520
+E07,Registros de la variante DELTA,702
+E07,Registros de la variante OTRO,348
+E07,Registros de la variante MU,174
+E07,Registros de la variante ALPHA,16
+E07,Registros de la variante IOTA,8
+E07,Registros de la variante ZETA,1
+E07,Registros de la variante EPSILON,1
+E08,Registros del linaje C.37 en LIMA,762
+E09,Registros con departamento LA LIBERTAD,305
+E10,Registros con ubigeo_inei no nulo,6302
+E11,Departamento n.º 1 por registros: LIMA,1661
+E11,Departamento n.º 2 por registros: AREQUIPA,532
+E11,Departamento n.º 3 por registros: LA LIBERTAD,305
+E11,Departamento n.º 4 por registros: JUNIN,297
+E11,Departamento n.º 5 por registros: CAJAMARCA,251
+E12,Pares periodo-variante en la serie mensual,60
+E13,Variante dominante en 2021-08,GAMMA
+E14,Registros del grupo etario 00-11 NINEZ,119
+E14,Registros del grupo etario 12-17 ADOLESCENTE,304
+E14,Registros del grupo etario 18-29 JOVEN,1502
+E14,Registros del grupo etario 30-59 ADULTO,3670
+E14,Registros del grupo etario 60+ ADULTO MAYOR,776
+E15,Edad promedio (redondeada a 2 decimales),39.5
+E17,Mayores de 60 años en LA LIBERTAD o CAJAMARCA,80
+E18,Variante dominante en LIMA,LAMBDA (763)
+E18,Variante dominante en AREQUIPA,LAMBDA (407)
+E18,Variante dominante en LA LIBERTAD,LAMBDA (166)
+E18,Variante dominante en JUNIN,LAMBDA (166)
+E18,Variante dominante en CAJAMARCA,LAMBDA (163)
+E19,"Registros con prefijo ubigeo_inei 13 (La Libertad, codificación INEI)",305
+E20,Registros del linaje C.37 (nReturned de la consulta Q1),3592
+E21,LA LIBERTAD y variante LAMBDA (nReturned de la consulta Q2),166
+E16,Fecha de muestra mínima,2020-02-10
+E16,Fecha de muestra máxima,2021-09-18
